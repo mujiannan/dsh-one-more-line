@@ -4,7 +4,8 @@
 
 | DSH 版本 | 结果 | 日期 | 备注 |
 |---|---|---|---|
-| `0.2.2-rc.2`（Web） | 通过（本地 link 验证） | 2026-12-08 | DSH Web `0.2.2-rc.2`（Node 22.22.3）+ 本插件 `0.3.0`：右侧边栏注册「One More Line」页面型标签（`@deepseek-ai/dsh-client-ui-sidebar-right`）与指南页入口正常展示，点击打开面板加载 `/api/one-more-line/report` 正常渲染 KPI 条、趋势图、目录与变化表、高频文件、占比趋势与集中度；仓库选择器可发现子模块与工作树；`npm test` 8/8 通过，`npm install --engine-strict`（Node 22 + `linguist-js@2.9.2`）零警告通过。 |
+| `0.2.2-rc.2`（Web，Windows x64） | 通过（npm 正式安装） | 2026-12-09 | Windows 侧 DSH Web `0.2.2-rc.2`（Node `24.19.0`，pnpm `10.30.1`）以 `dsh plugin --profile web add dsh-one-more-line` 直接从 npm 安装 `0.3.0`（解析 `linguist-js@2.9.2`，零 `EBADENGINE` 报错）：右侧边栏指南页英文标题与副标题零溢出（`306px` 卡片内无省略号）；实测扫描含子模块的多仓库工作区正常渲染英文界面、KPI、30 天堆叠柱、目录变化、高频文件及子模块切换。 |
+| `0.2.2-rc.2`（Web，Linux） | 通过（本地 link 验证） | 2026-12-08 | Linux 侧 DSH Web `0.2.2-rc.2`（Node `22.22.3`）+ 本插件 `0.3.0`：右侧边栏注册「One More Line」页面型标签（`@deepseek-ai/dsh-client-ui-sidebar-right`）与指南页入口正常展示，加载 `/api/one-more-line/report` 正常渲染全部图表与表格；`npm test` 9/9 通过，`npm install --engine-strict`（Node 22 + `linguist-js@2.9.2`）零警告通过。 |
 | `0.2.2-rc.2`（Desktop） | 未验证 | — | 尚未在 DSH Desktop 实测右侧边栏样式与安装流程。 |
 | `< 0.2.2-rc.2` | 未验证 | — | peer 下限当前锚定为 `>= 0.2.2-rc.2`；如需放宽，须先在目标版本实测右侧边栏扩展接口（`ctx.sidebarRightTabs.register` 与 `sidebar.right.pane.tab` 槽位）。 |
 

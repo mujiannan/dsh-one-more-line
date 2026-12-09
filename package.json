@@ -1,0 +1,86 @@
+{
+  "name": "dsh-one-more-line",
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Catch codebase bloat and architectural tilt early during vibecoding: a live right-sidebar panel for DeepSeek Harness (DSH) showing line-count trends, directory share drift, and file churn from local git.",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs/DETAIL.md",
+    "README.md",
+    "README.en.md",
+    "COMPATIBILITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/report.test.mjs test/client.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "linguist-js": "^2.9.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-locale": ">=0.2.2-rc.2",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": ">=0.2.2-rc.2",
+    "@deepseek-ai/dsh-client-ui-workspace": ">=0.2.2-rc.2",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-client-locale": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-sidebar-right": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-workspace": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mujiannan/dsh-one-more-line.git"
+  },
+  "homepage": "https://github.com/mujiannan/dsh-one-more-line#readme",
+  "bugs": {
+    "url": "https://github.com/mujiannan/dsh-one-more-line/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "code-metrics",
+    "line-count",
+    "git-analytics",
+    "vibecoding",
+    "sidebar"
+  ]
+}

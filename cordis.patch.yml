@@ -1,0 +1,4 @@
+# dsh-one-more-line bundle patch: one Host row. The panel body is the Client module.
+- insert:
+    - id: dsh-one-more-line
+      name: dsh-one-more-line

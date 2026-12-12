@@ -1,6 +1,6 @@
 {
   "name": "dsh-one-more-line",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "description": "Catch codebase bloat and architectural tilt early during vibecoding: a live right-sidebar panel for DeepSeek Harness (DSH) showing line-count trends, directory share drift, and file churn from local git.",
   "engines": {
@@ -27,6 +27,7 @@
   ],
   "scripts": {
     "test": "node --test test/report.test.mjs test/client.test.mjs",
+    "capture": "node scripts/capture-panel.mjs",
     "prepublishOnly": "npm test"
   },
   "dependencies": {

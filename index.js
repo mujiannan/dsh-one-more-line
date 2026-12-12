@@ -59,10 +59,10 @@ const CACHE_MAX_BYTES = 20 * 1024 * 1024;
 
 /** The four buckets the Client draws, in stack order. */
 export const BUCKETS = [
-  { key: 'lang', label: '语言', color: '#2f6f8f' },
-  { key: 'docs', label: '文档', color: '#6f8f3f' },
-  { key: 'config', label: '配置', color: '#8a6f4a' },
-  { key: 'other', label: '未识别', color: '#9a9a9a' },
+  { key: 'lang', label: '语言', color: '#4176e6' },
+  { key: 'docs', label: '文档', color: '#4f9d5d' },
+  { key: 'config', label: '配置', color: '#b9813f' },
+  { key: 'other', label: '未识别', color: '#94a3b8' },
 ];
 
 /** Linguist language type -> bucket. Markup counts as language, data as configuration. */

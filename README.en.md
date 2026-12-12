@@ -46,13 +46,16 @@ The name comes from the line every vibecoding session starts with — "just one 
 
 A page-type tab in the **official right sidebar** (`@deepseek-ai/dsh-client-ui-sidebar-right`), with no extra sidebar plugin required. Follows the active DSH interface language (English and Chinese; other locales fall back to English):
 
-![One More Line panel (example: vitejs/vite)](docs/images/panel.png)
+![One More Line panel, upper half: KPI tiles, trend chart and hover read-out (example: vitejs/vite)](docs/images/panel.png)
+
+![One More Line panel, lower half: directories, most frequently changed files, share trend and concentration (example: vitejs/vite)](docs/images/panel-tables.png)
 
 | Area | Content |
 |---|---|
-| KPI strip | total lines, change vs the previous data point, code share, docs share |
+| KPI strip | total lines, change since the previous point, code and docs shares and counts. Tap dotted-underlined abbreviations for exact counts |
 | Trend | stacked bars by commit or by day: top 5 languages, other languages, docs / config / unrecognised; range 7/30/90/180 days or 50/150/400 commits |
-| Directories | one table combining current state and change: lines, share, stacked bar, plus period **end − start** line delta and share delta (depth 1 / 2); directories created during the period carry a "new" badge; unrecognised extensions listed below |
+| Hover read-out | tap a point to pin it, tap it again or outside to dismiss; hover or focus a chart to inspect it point by point: a stacked bar shows the day / commit (sha, time, subject), total lines, the change against the previous point, a composition strip and one row per slice (lines + share); a line chart shows each series' value. Arrow keys / Home / End step through points, Esc closes; hovering a legend chip spotlights that slice |
+| Directories | one table combining current state and change: lines, share, composition (tap or hover for the top eight items and the remaining total; narrow panels wrap each directory into two rows), plus period **end − start** line delta and share delta (depth 1 / 2); directories created during the period carry a "new" badge; unrecognised extensions listed below |
 | Most frequently changed files | files ranked by how many commits touched them in the selected period (count / share of commits), with no thresholds or verdicts |
 | Drift | docs/config share trend and top-10 file concentration |
 | Repo picker | workspace root / submodules / worktrees, deduplicated by git common dir |
@@ -85,7 +88,7 @@ Cache files live under `$DSH_HOME/one-more-line/` (numbers and language names on
 |---|---|
 | Host | `index.js`: `ctx.connection.fetch.register` serves `GET /api/one-more-line/report`; reads git, counts raw lines, classifies, caches on disk (`$DSH_HOME/one-more-line/`) |
 | Classification | `linguist-js` (Node port of GitHub Linguist, offline mode): extension → language, language → type and official colour; ambiguous extensions use built-in content heuristics |
-| Client | `client.js`: `ctx.sidebarRightTabs.register` + `sidebar.right.pane.tab` keyed slot, plain React + inline SVG, zero frontend build step |
+| Client | `client.js`: `ctx.sidebarRightTabs.register` + `sidebar.right.pane.tab` keyed slot, plain React + inline SVG + one scoped stylesheet rendered with the panel (containers, controls and text use host theme tokens, so light and dark follow automatically), zero frontend build step |
 | Workspace | the Client resolves the session's workspace path from `useWorkspaces()` and requests one report from the Host |
 | First-scan budget | a cold scan has a 5 s budget and returns the newest partial history first, saving completed blobs and commits so refresh continues where it left off |
 | Cache | one JSON per repository holding numbers and language names only (~390 KB for a ~900-file, 3,000-blob repo), capped at 20 MB total |
@@ -100,6 +103,8 @@ npm test
 ```
 
 When developing with a local `link:` dependency in a DSH profile, install dependencies in this repository first so the Host can resolve `linguist-js` from the linked path.
+
+The two README pictures come from `npm run capture` (`scripts/capture-panel.mjs`): the script boots a throwaway DSH instance in the system temp directory (its own `DSH_HOME`, so your profiles and sessions are untouched), links this repository into it, clones `vitejs/vite` as the example, and photographs the real panel in headless Chrome. It needs `dsh` (with pnpm), `git`, Node `>= 22` and Chrome / Chromium (`--chrome <path>` or `CHROME_PATH`). Options: `--repo <url>`, `--depth <n>`, `--width <px>`, `--out <dir>`, `--dark` (photograph the dark theme into `*-dark.png`, for checking it), `--keep` (keep the temp directory for debugging).
 
 ---
 

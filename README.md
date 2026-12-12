@@ -46,13 +46,16 @@ vibecoding 把迭代速度拉到极致，代价是**架构和代码规模最容�
 
 挂**官方右侧边栏**（`@deepseek-ai/dsh-client-ui-sidebar-right`）的一个页面型标签，无需额外侧边栏插件：
 
-![One More Line 面板（以 vitejs/vite 为例）](docs/images/panel.png)
+![One More Line 面板上半部分：KPI、趋势图与悬停读数（以 vitejs/vite 为例）](docs/images/panel.png)
+
+![One More Line 面板下半部分：目录、改动最频繁的文件、占比趋势与集中度（以 vitejs/vite 为例）](docs/images/panel-tables.png)
 
 | 区域 | 内容 |
 |---|---|
-| KPI 条 | 总行数、较上一数据点变化、代码占比、文档占比 |
+| KPI 条 | 总行数、较上一数据点涨跌、代码和文档的占比及行数；带点状下划线的缩写可点按查看精确值 |
 | 趋势图 | 按提交 / 按日期的堆叠柱，切片是 top 5 语言 + 其他语言 + 文档 / 配置 / 未识别；范围可选 7/30/90/180 天或 50/150/400 个提交 |
-| 目录 | 同一张表给出现状和变化：每个目录的当前行数、占比、堆叠条，以及所选期间**期末 − 期初**的行数 Δ 与占比 Δ（一级/二级可切）；期间新出现的目录带「新」角标；未识别后缀单独列出 |
+| 悬停读数 | 触屏点按固定读数，再点同一点或空白处关闭。也可悬停或聚焦图表逐点查看：堆叠柱给出日期 / 提交（sha、时间、subject）、总行数、较上一数据点的涨跌、构成条和各切片明细（行数 + 占比）；折线图给出各序列当期值。方向键 / Home / End 逐点移动，Esc 关闭；悬停图例可单独点亮某个切片 |
+| 目录 | 同一张表给出现状和变化：每个目录的当前行数、占比、主要构成（点按或悬停查看前 8 项和其余合计，窄屏每个目录分两行显示），以及所选期间**期末 − 期初**的行数 Δ 与占比 Δ（一级/二级可切）；期间新出现的目录带「新」角标；未识别后缀单独列出 |
 | 改动最频繁的文件 | 所选期间被提交改动次数最多的文件排名（改了几次 / 占期间提交数），不设阈值、不做判断 |
 | 漂移 | 占比趋势（文档/配置）、集中度（头部 10 文件占比） |
 | 仓库选择器 | 工作区根仓库 / 子模块 / 工作树，按 git common dir 去重 |
@@ -85,7 +88,7 @@ dsh plugin --profile web remove dsh-one-more-line
 |---|---|
 | Host | `index.js`：`ctx.connection.fetch.register` 提供 `GET /api/one-more-line/report`，读 git、算行数、分类、写磁盘缓存（`$DSH_HOME/one-more-line/`） |
 | 分类 | `linguist-js`（GitHub Linguist 的 Node 移植，离线模式）：后缀 → 语言、语言 → type 与官方颜色；冲突后缀使用内置内容启发式 |
-| Client | `client.js`：`ctx.sidebarRightTabs.register` + `sidebar.right.pane.tab` keyed 槽位，纯 React + 内联 SVG，无前端构建步骤 |
+| Client | `client.js`：`ctx.sidebarRightTabs.register` + `sidebar.right.pane.tab` keyed 槽位，纯 React + 内联 SVG + 一份随面板渲染的 scoped 样式表（容器、控件、文字走宿主主题 token，明暗自动跟随），无前端构建步骤 |
 | 工作区 | Client 从 `useWorkspaces()` 按 `sessionId` 找到当前会话的工作区路径，再向 Host 取报告 |
 | 首扫预算 | 冷扫带 5s 预算，超大历史先返回最近的部分结果，缓存已完成的 blob 与提交，刷新接着扫 |
 | 缓存 | 每仓库一个 JSON，只存数字与语言名（约 900 文件、3,000 blob 的仓库约 390 KB），总上限 20 MB |
@@ -100,6 +103,8 @@ npm test
 ```
 
 若以 `link:` 方式将本仓库挂入本地 DSH profile 开发，记得先在本仓库目录执行一次依赖安装，让 Host 能从真实路径解析 `linguist-js`。
+
+README 里的两张图由 `npm run capture` 生成（`scripts/capture-panel.mjs`）：脚本在系统临时目录里起一个一次性的 DSH 实例（独立的 `DSH_HOME`，不碰你自己的 profile 和会话），把本仓库以 `link:` 挂进去，克隆 `vitejs/vite` 作示例，用无头 Chrome 打开真实面板并截图。需要 `dsh`（含 pnpm）、`git`、Node `>= 22` 和 Chrome / Chromium（`--chrome <路径>` 或 `CHROME_PATH`）。可选参数：`--repo <url>`、`--depth <n>`、`--width <px>`、`--out <目录>`、`--dark`（改拍暗色主题，输出 `*-dark.png`，用于检查）、`--keep`（保留临时目录便于排查）。
 
 ---
 
